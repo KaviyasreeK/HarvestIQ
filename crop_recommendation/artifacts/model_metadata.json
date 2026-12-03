@@ -1,0 +1,19 @@
+{
+  "model_version": "local-training",
+  "feature_columns": [
+    "n_kg_ha",
+    "p_kg_ha",
+    "k_kg_ha",
+    "ph",
+    "temperature_c",
+    "humidity_percent",
+    "rainfall_mm",
+    "water_needed_mm_per_season"
+  ],
+  "artifacts": {
+    "model": "5a06acfc716ee987a36780c9d7b6a4a67c4098a9e6a29881bfa764090001f77e",
+    "label_encoder": "261220099029c83bf687928cda31d29a4b2fd53eae010e887e0d68fd3fa32da5",
+    "feature_columns": "d0ffa7c67963a40903fd3b3a671cd882a3d009cee9fbe1f8acdcbca51187334f",
+    "profiles": "99cb7b7cf51589452e26fd9fe7f1fb1de7941822a984143244f9ea2b0e1f8787"
+  }
+}

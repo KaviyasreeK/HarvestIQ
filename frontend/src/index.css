@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Agri AI Design System — all tokens HSL */
+@layer base {
+  :root {
+    /* Surfaces */
+    --background: 0 0% 96%;            /* #F5F5F5 */
+    --foreground: 0 0% 13%;            /* #212121 */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 13%;
+
+    /* Brand greens */
+    --primary: 123 46% 34%;            /* #2E7D32 */
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 122 39% 45%;       /* #43A047 light green card */
+
+    /* Accents */
+    --accent-blue: 207 86% 61%;        /* #42A5F5 */
+    --accent-purple: 262 39% 56%;      /* #7E57C2 */
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 13%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 46%;      /* #757575 */
+
+    --accent: 122 39% 95%;
+    --accent-foreground: 123 46% 34%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 88%;                /* #E0E0E0 */
+    --input: 0 0% 88%;
+    --ring: 123 46% 34%;
+
+    --radius: 1rem;                    /* 16px cards */
+    --radius-btn: 0.625rem;            /* 10px buttons */
+
+    /* Chat bubble tokens */
+    --bubble-user: 122 60% 88%;
+    --bubble-bot: 0 0% 95%;
+
+    /* Status bar / safe area mock */
+    --status-bar: 0 0% 100%;
+  }
+
+  .dark { /* unused — single light theme */
+    --background: 0 0% 96%;
+    --foreground: 0 0% 13%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+  /* Phone shell — mobile-first, framed on desktop */
+  .phone-shell {
+    @apply mx-auto bg-card min-h-screen w-full max-w-[420px] relative shadow-sm flex flex-col;
+  }
+  .screen-pad { @apply px-4; }
+
+  /* Status bar removed — hidden as safety net if referenced anywhere */
+  .status-bar {
+    display: none !important;
+    height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Header bar */
+  .app-header {
+    @apply bg-primary text-primary-foreground flex items-center justify-between px-4 py-3;
+  }
+
+  /* Feature card */
+  .feature-card {
+    @apply rounded-2xl p-4 flex items-center gap-3 text-white shadow-sm;
+  }
+  .feature-icon {
+    @apply h-12 w-12 rounded-full bg-white/95 flex items-center justify-center shrink-0;
+  }
+
+  /* Inputs */
+  .field-label { @apply text-[14px] font-medium text-foreground mb-1.5 block; }
+  .field-input {
+    @apply w-full rounded-[10px] border border-border bg-card px-3 h-11 text-[14px] outline-none focus:border-primary transition-colors;
+  }
+
+  /* Primary button */
+  .btn-primary {
+    @apply w-full h-12 rounded-[10px] bg-primary text-primary-foreground font-semibold text-[15px] active:opacity-90 transition;
+  }
+  .btn-outline {
+    @apply w-full h-12 rounded-[10px] border-2 border-primary text-primary font-semibold text-[15px] bg-card active:opacity-90 transition;
+  }
+
+  /* Bottom nav */
+  .bottom-nav {
+    @apply sticky bottom-0 bg-card border-t border-border flex items-center justify-around px-2 py-2;
+  }
+  .nav-item { @apply flex flex-col items-center gap-0.5 text-[11px] text-muted-foreground; }
+  .nav-item.active { @apply text-primary font-semibold; }
+}

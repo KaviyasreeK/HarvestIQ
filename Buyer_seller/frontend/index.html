@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AgriMarket AI – நியாயமான விலை வேளாண் சந்தை</title>
+  <meta name="description" content="AI-powered fair price agricultural marketplace for Indian farmers. No brokers. Direct farm-to-buyer connections." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+</head>
+<body>
+
+<!-- ── Language Toggle (Fixed Top Right Segmented Pill) ────────────── -->
+<div id="langToggle" class="lang-switch-pill" role="radiogroup" aria-label="Language Selector">
+  <button id="langOptTa" class="lang-opt active" onclick="setLanguage('ta')">தமிழ்</button>
+  <button id="langOptEn" class="lang-opt" onclick="setLanguage('en')">English</button>
+</div>
+
+<!-- ── Toast ─────────────────────────────────────────────────────── -->
+<div id="toast"></div>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- PAGE: LANDING                                                     -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<div id="page-landing" class="page active">
+  <div class="landing-hero">
+    <div class="hero-particles" id="heroParticles"></div>
+    <div class="hero-content">
+      <div class="hero-badge">🌾 <span data-t="hero_badge">AI வேளாண் சந்தை</span></div>
+      <h1 class="hero-title"><span data-t="hero_title_1">இணைக்கவும். வர்த்தகம்.</span> <span class="hero-accent" data-t="hero_title_2">நியாயமான விலை.</span></h1>
+      <p class="hero-subtitle" data-t="hero_subtitle">தரகர் இல்லாமல் — நேரடி தொடர்பு — அரசு விலை அடிப்படையில் AI கணக்கீடு</p>
+
+      <div class="landing-cards" id="landingCards">
+        <!-- Seller Card -->
+        <div class="landing-card seller-card" id="btnFindSeller" onclick="goToSection('seller')" role="button" tabindex="0">
+          <div class="card-glow seller-glow"></div>
+          <div class="landing-card-icon">🌾</div>
+          <div class="landing-card-label" data-t="card_seller">நான் விவசாயி</div>
+          <div class="landing-card-desc" data-t="card_seller_desc">என் பயிரை விற்க</div>
+          <div class="landing-card-arrow">→</div>
+        </div>
+
+        <!-- Buyer Card -->
+        <div class="landing-card buyer-card" id="btnFindBuyer" onclick="goToSection('buyer')" role="button" tabindex="0">
+          <div class="card-glow buyer-glow"></div>
+          <div class="landing-card-icon">🛒</div>
+          <div class="landing-card-label" data-t="card_buyer">நான் வாங்குபவர்</div>
+          <div class="landing-card-desc" data-t="card_buyer_desc">பயிர்கள் வாங்க</div>
+          <div class="landing-card-arrow">→</div>
+        </div>
+      </div>
+
+      <div class="hero-stats" id="heroStats">
+        <div class="hero-stat">
+          <span class="hero-stat-value" id="hStatSellers">–</span>
+          <span class="hero-stat-label" data-t="stat_sellers">விற்பவர்</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-value" id="hStatBuyers">–</span>
+          <span class="hero-stat-label" data-t="stat_buyers">வாங்குபவர்</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-value" id="hStatMatches">–</span>
+          <span class="hero-stat-label" data-t="stat_matches">பொருத்தங்கள்</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- PAGE: SELLER SECTION                                              -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<div id="page-seller" class="page">
+  <div class="section-nav">
+    <button class="back-btn" onclick="goBack()" id="sellerBackBtn">← <span data-t="back">பின்செல்</span></button>
+    <div class="section-nav-title"><span>🌾</span> <span data-t="seller_portal">விற்பவர் பகுதி</span></div>
+  </div>
+
+  <div class="sub-container">
+    <!-- Tab Switcher -->
+    <div class="tab-switcher" id="sellerTabs">
+      <button class="tab-btn active" id="sellerTab-register" onclick="switchTab('seller', 'register')">
+        <span>➕</span> <span data-t="new_reg">புதிய பதிவு</span>
+      </button>
+      <button class="tab-btn" id="sellerTab-existing" onclick="switchTab('seller', 'existing')">
+        <span>📋</span> <span data-t="check_existing">பதிவுகளை பார்க்க</span>
+      </button>
+    </div>
+
+    <!-- Tab: New Registration -->
+    <div id="sellerPane-register" class="tab-pane active">
+      <div id="sellerAlert"></div>
+      <div class="form-card">
+        <div class="form-card-header">
+          <span class="form-card-icon">👨‍🌾</span>
+          <div>
+            <div class="form-card-title" data-t="seller_reg_title">விற்பவராக பதிவு</div>
+            <div class="form-card-sub" data-t="seller_reg_sub">உங்கள் விவரங்களை நிரப்பி சந்தையில் பட்டியலிடுங்கள்</div>
+          </div>
+        </div>
+
+        <form id="sellerForm" onsubmit="submitSeller(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="s_name" data-t="lbl_name">பெயர் *</label>
+              <div class="input-voice-row">
+                <input id="s_name" type="text" placeholder="உதா: ரவி குமார்" data-t-ph="ph_name" required />
+                <button type="button" class="btn-voice" onclick="startVoice('s_name')" title="Voice input">🎤</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="s_phone" data-t="lbl_phone">தொலைபேசி எண் *</label>
+              <input id="s_phone" type="tel" placeholder="உதா: 9876543210" data-t-ph="ph_phone" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="s_product" data-t="lbl_product">பயிர் தேர்வு *</label>
+            <select id="s_product" required onchange="fetchPriceHint('s')">
+              <option value="" data-t="select_crop">பயிர் தேர்வு…</option>
+            </select>
+          </div>
+
+          <!-- Price Hint Banner -->
+          <div id="s_priceHint" class="price-hint-banner" style="display:none"></div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="s_quantity" data-t="lbl_qty">அளவு (கிலோ) *</label>
+              <input id="s_quantity" type="number" min="1" placeholder="உதா: 500" data-t-ph="ph_qty" required />
+            </div>
+            <div class="form-group">
+              <label for="s_price" data-t="lbl_price">விற்பனை விலை (₹/கிலோ) *</label>
+              <input id="s_price" type="number" min="0" step="0.01" placeholder="அரசு விலையைப் பாருங்கள் ↑" data-t-ph="ph_price" required />
+            </div>
+          </div>
+
+          <!-- Location with GPS button -->
+          <div class="location-section">
+            <div class="location-header">
+              <label data-t="lbl_location">📍 இடம்</label>
+              <button type="button" class="btn-gps" onclick="detectLocation('s')" id="s_gpsBtn" data-t="btn_detect_loc">
+                📍 என் இடம் கண்டறி
+              </button>
+            </div>
+            <div id="s_locationStatus" class="location-status"></div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="s_state" data-t="lbl_state">மாநிலம் *</label>
+                <select id="s_state" required onchange="updateDistricts('s')">
+                  <option value="" data-t="select_state">மாநிலம் தேர்வு…</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="s_district" data-t="lbl_district">மாவட்டம் *</label>
+                <select id="s_district" required>
+                  <option value="" data-t="select_state_first">முதலில் மாநிலம் தேர்வு…</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="s_city" data-t="lbl_city">நகரம் / ஊர் *</label>
+                <div class="input-voice-row">
+                  <input id="s_city" type="text" placeholder="உதா: கோயம்புத்தூர்" data-t-ph="ph_city_s" required />
+                  <button type="button" class="btn-voice" onclick="startVoice('s_city')" title="Voice">🎤</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="s_village" data-t="lbl_village">கிராமம் (விருப்பம்)</label>
+                <div class="input-voice-row">
+                  <input id="s_village" type="text" placeholder="உதா: வடுகபட்டி" data-t-ph="ph_village" />
+                  <button type="button" class="btn-voice" onclick="startVoice('s_village')" title="Voice">🎤</button>
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-t="lbl_note">குறிப்பு (விருப்பம்)</label>
+              <div class="input-voice-row">
+                <input id="s_note" type="text" placeholder="தரம், அறுவடை தேதி..." />
+                <button type="button" class="btn-voice" onclick="startVoice('s_note')" title="Voice">🎤</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-seller btn-lg btn-full" id="sellerSubmitBtn">
+            ✅ <span data-t="btn_register_seller">பதிவு செய்</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Tab: Check Existing Sellers -->
+    <div id="sellerPane-existing" class="tab-pane" style="display:none">
+      <div class="pane-header">
+        <h3 class="pane-title" data-t="existing_sellers">பதிவான விற்பவர்கள்</h3>
+        <button class="btn btn-sm btn-outline-seller" onclick="loadSellers()">🔄 <span data-t="btn_refresh">புதுப்பி</span></button>
+      </div>
+      
+      <div style="margin-bottom: 12px;">
+        <input type="text" id="searchSellers" placeholder="பெயர் அல்லது பயிர் மூலம் தேடு..." data-t-ph="ph_search" style="width:100%; padding:10px 14px; border:1px solid var(--border); border-radius:8px; font-size:0.95rem; outline:none;" onkeyup="filterList('sellersCardList', this.value)" />
+      </div>
+
+      <div id="sellersCardList" class="card-list">
+        <div class="empty-state"><div class="empty-icon">📦</div><p data-t="no_sellers">இன்னும் விற்பவர் இல்லை</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- PAGE: BUYER SECTION                                               -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<div id="page-buyer" class="page">
+  <div class="section-nav">
+    <button class="back-btn" onclick="goBack()" id="buyerBackBtn">← <span data-t="back">பின்செல்</span></button>
+    <div class="section-nav-title"><span>🛒</span> <span data-t="buyer_portal">வாங்குபவர் பகுதி</span></div>
+  </div>
+
+  <div class="sub-container">
+    <div class="tab-switcher" id="buyerTabs">
+      <button class="tab-btn active" id="buyerTab-register" onclick="switchTab('buyer', 'register')">
+        <span>➕</span> <span data-t="new_reg">புதிய பதிவு</span>
+      </button>
+      <button class="tab-btn" id="buyerTab-existing" onclick="switchTab('buyer', 'existing')">
+        <span>📋</span> <span data-t="check_existing">பதிவுகளை பார்க்க</span>
+      </button>
+    </div>
+
+    <!-- Tab: New Registration -->
+    <div id="buyerPane-register" class="tab-pane active">
+      <div id="buyerAlert"></div>
+      <div class="form-card">
+        <div class="form-card-header">
+          <span class="form-card-icon">🛒</span>
+          <div>
+            <div class="form-card-title" data-t="buyer_reg_title">வாங்குபவராக பதிவு</div>
+            <div class="form-card-sub" data-t="buyer_reg_sub">என்ன வேண்டும் என்று சொல்லுங்கள், சிறந்த விற்பவரை நாங்கள் கண்டுபிடிப்போம்</div>
+          </div>
+        </div>
+
+        <form id="buyerForm" onsubmit="submitBuyer(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="b_name" data-t="lbl_name">பெயர் *</label>
+              <div class="input-voice-row">
+                <input id="b_name" type="text" placeholder="உதா: ஆனந்த் ராஜ்" data-t-ph="ph_name_b" required />
+                <button type="button" class="btn-voice" onclick="startVoice('b_name')" title="Voice input">🎤</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="b_phone" data-t="lbl_phone">தொலைபேசி எண் *</label>
+              <input id="b_phone" type="tel" placeholder="உதா: 9876543210" data-t-ph="ph_phone" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="b_product" data-t="lbl_product_need">தேவையான பயிர் *</label>
+            <select id="b_product" required onchange="fetchPriceHint('b')">
+              <option value="" data-t="select_crop">பயிர் தேர்வு…</option>
+            </select>
+          </div>
+
+          <!-- Price Hint Banner -->
+          <div id="b_priceHint" class="price-hint-banner" style="display:none"></div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="b_qty" data-t="lbl_qty_need">தேவையான அளவு (கிலோ) *</label>
+              <input id="b_qty" type="number" min="1" placeholder="உதா: 1000" data-t-ph="ph_qty_b" required />
+            </div>
+            <div class="form-group">
+              <label for="b_budget" data-t="lbl_budget">பட்ஜெட் (₹/கிலோ) *</label>
+              <input id="b_budget" type="number" min="0" step="0.01" placeholder="அரசு விலையைப் பாருங்கள் ↑" data-t-ph="ph_price" required />
+            </div>
+          </div>
+
+          <!-- Location with GPS button -->
+          <div class="location-section">
+            <div class="location-header">
+              <label data-t="lbl_location">📍 இடம்</label>
+              <button type="button" class="btn-gps" onclick="detectLocation('b')" id="b_gpsBtn" data-t="btn_detect_loc">
+                📍 என் இடம் கண்டறி
+              </button>
+            </div>
+            <div id="b_locationStatus" class="location-status"></div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="b_state" data-t="lbl_state">மாநிலம் *</label>
+                <select id="b_state" required onchange="updateDistricts('b')">
+                  <option value="" data-t="select_state">மாநிலம் தேர்வு…</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="b_district" data-t="lbl_district">மாவட்டம் *</label>
+                <select id="b_district" required>
+                  <option value="" data-t="select_state_first">முதலில் மாநிலம் தேர்வு…</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="b_city" data-t="lbl_city">நகரம் / ஊர் *</label>
+                <div class="input-voice-row">
+                  <input id="b_city" type="text" placeholder="உதா: ஈரோடு" data-t-ph="ph_city_b" required />
+                  <button type="button" class="btn-voice" onclick="startVoice('b_city')" title="Voice">🎤</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="b_village" data-t="lbl_village">கிராமம் (விருப்பம்)</label>
+                <div class="input-voice-row">
+                  <input id="b_village" type="text" placeholder="உதா: வடுகபட்டி" data-t-ph="ph_village" />
+                  <button type="button" class="btn-voice" onclick="startVoice('b_village')" title="Voice">🎤</button>
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-t="lbl_note">குறிப்பு (விருப்பம்)</label>
+              <div class="input-voice-row">
+                <input id="b_note" type="text" placeholder="விரைவில் தேவை, பண்ணை வேலை..." />
+                <button type="button" class="btn-voice" onclick="startVoice('b_note')" title="Voice">🎤</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-buyer btn-lg btn-full" id="buyerSubmitBtn">
+            ✅ <span data-t="btn_register_buyer">பதிவு செய்</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Tab: Check Existing Buyers -->
+    <div id="buyerPane-existing" class="tab-pane" style="display:none">
+      <div class="pane-header">
+        <h3 class="pane-title" data-t="existing_buyers">பதிவான வாங்குபவர்கள்</h3>
+        <button class="btn btn-sm btn-outline-buyer" onclick="loadBuyers()">🔄 <span data-t="btn_refresh">புதுப்பி</span></button>
+      </div>
+
+      <div style="margin-bottom: 12px;">
+        <input type="text" id="searchBuyers" placeholder="பெயர் அல்லது பயிர் மூலம் தேடு..." data-t-ph="ph_search" style="width:100%; padding:10px 14px; border:1px solid var(--border); border-radius:8px; font-size:0.95rem; outline:none;" onkeyup="filterList('buyersCardList', this.value)" />
+      </div>
+
+      <div id="buyersCardList" class="card-list">
+        <div class="empty-state"><div class="empty-icon">🛒</div><p data-t="no_buyers">இன்னும் வாங்குபவர் இல்லை</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- MATCH RESULT MODAL                                                -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<div id="matchModal" class="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-box" id="matchModalBox">
+    <button class="modal-close" onclick="closeMatchModal()" id="modalCloseBtn" aria-label="Close">✕</button>
+
+    <!-- Spinner state -->
+    <div id="modalSpinner" class="modal-spinner-wrap">
+      <div class="modal-spinner"></div>
+      <div class="modal-spinner-title" data-t="spinner_title">AI சிறந்த பொருத்தத்தை கணக்கிடுகிறது…</div>
+      <div class="modal-spinner-sub" data-t="spinner_sub">அரசு விலை, சாலை தூரம் & மதிப்பீடு கணக்கிடுகிறது</div>
+    </div>
+
+    <!-- Result state -->
+    <div id="modalResult" style="display:none"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
